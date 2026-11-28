@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rastreo de la fuente primaria</title>
+    <meta name="description" content="Tutorial académico para identificar, evaluar y localizar fuentes de información confiables.">
+    <link rel="stylesheet" href="Hola.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="container hero-card">
+            <img src="utl.jpg" alt="Logotipo de la Universidad Tecnológica de León" class="hero-logo">
+            <div class="hero-copy">
+                <p class="hero-badge">Tutorial académico</p>
+                <h1>Rastreo de la fuente primaria</h1>
+                <p>Aprende a identificar, evaluar y localizar fuentes de información confiables para tus investigaciones.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <section class="video-section" aria-labelledby="video-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Paso 1</p>
+                    <h2 id="video-title">Observa el video tutorial</h2>
+                </div>
+            </div>
+            <div class="video-container">
+                <video controls preload="metadata" aria-label="Video tutorial sobre el rastreo de fuentes primarias">
+                    <source src="fuentesprimarias.mp4" type="video/mp4">
+                    Tu navegador no admite la reproducción de video.
+                </video>
+            </div>
+        </section>
+
+        <section class="info-section" aria-label="Información y recursos del tutorial">
+            <div class="card">
+                <p class="eyebrow">Contenido</p>
+                <h3>¿Qué aprenderás?</h3>
+                <ul class="check-list">
+                    <li>Diferenciar una fuente primaria de una secundaria.</li>
+                    <li>Reconocer datos originales y evidencia directa.</li>
+                    <li>Usar operadores booleanos y buscadores especializados.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <p class="eyebrow">Recursos</p>
+                <h3>Explora información académica</h3>
+                <div class="links-grid">
+                    <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer" class="btn">Google Académico</a>
+                    <a href="https://www.scielo.org/" target="_blank" rel="noopener noreferrer" class="btn">SciELO</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="quiz-section" aria-labelledby="quiz-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Paso 2</p>
+                    <h2 id="quiz-title">Comprueba tus conocimientos</h2>
+                </div>
+            </div>
+
+            <form id="quiz-form" class="quiz-card">
+                <fieldset class="question">
+                    <legend>1. ¿Cuál es un ejemplo de fuente primaria?</legend>
+                    <label><input type="radio" name="q1" value="a"> Un artículo que resume varios estudios.</label>
+                    <label><input type="radio" name="q1" value="b"> Un ensayo escrito por el propio investigador.</label>
+                    <label><input type="radio" name="q1" value="c"> Los datos originales obtenidos en un experimento.</label>
+                </fieldset>
+
+                <fieldset class="question">
+                    <legend>2. ¿Qué describe mejor una fuente secundaria?</legend>
+                    <label><input type="radio" name="q2" value="a"> Una interpretación o análisis de trabajos originales.</label>
+                    <label><input type="radio" name="q2" value="b"> Una carta escrita durante un acontecimiento histórico.</label>
+                    <label><input type="radio" name="q2" value="c"> Una grabación original de una entrevista.</label>
+                </fieldset>
+
+                <fieldset class="question">
+                    <legend>3. ¿Qué operador permite buscar una de varias palabras?</legend>
+                    <label><input type="radio" name="q3" value="a"> AND</label>
+                    <label><input type="radio" name="q3" value="b"> OR</label>
+                    <label><input type="radio" name="q3" value="c"> NOT</label>
+                </fieldset>
+
+                <fieldset class="question">
+                    <legend>4. ¿Cuál es un ejemplo de documento primario histórico?</legend>
+                    <label><input type="radio" name="q4" value="a"> Un manual publicado recientemente sobre ese periodo.</label>
+                    <label><input type="radio" name="q4" value="b"> Una autobiografía o diario de la época.</label>
+                    <label><input type="radio" name="q4" value="c"> Un libro que recopila opiniones modernas.</label>
+                </fieldset>
+
+                <fieldset class="question">
+                    <legend>5. ¿Qué búsqueda es más precisa para encontrar artículos sobre fuentes primarias?</legend>
+                    <label><input type="radio" name="q5" value="a"> fuentes</label>
+                    <label><input type="radio" name="q5" value="b"> "fuentes primarias" AND educación</label>
+                    <label><input type="radio" name="q5" value="c"> cualquier cosa sobre fuentes</label>
+                </fieldset>
+
+                <div class="quiz-actions">
+                    <button type="submit" class="submit-btn">Calificar respuestas</button>
+                    <button type="reset" class="reset-btn">Limpiar</button>
+                </div>
+                <div id="quiz-result" class="quiz-result" role="status" aria-live="polite"></div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 - Tutorial para la búsqueda de fuentes primarias</p>
+    </footer>
+
+    <script>
+        const quizForm = document.getElementById("quiz-form");
+        const quizResult = document.getElementById("quiz-result");
+        const correctAnswers = { q1: "c", q2: "a", q3: "b", q4: "b", q5: "b" };
+
+        quizForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            let score = 0;
+            let unanswered = 0;
+
+            document.querySelectorAll(".question").forEach(function (question) {
+                question.classList.remove("incorrect", "correct");
+            });
+
+            Object.entries(correctAnswers).forEach(function ([name, answer]) {
+                const selected = quizForm.querySelector('input[name="' + name + '"]:checked');
+                const question = quizForm.querySelector('input[name="' + name + '"]').closest(".question");
+
+                if (!selected) {
+                    unanswered++;
+                    question.classList.add("incorrect");
+                } else if (selected.value === answer) {
+                    score++;
+                    question.classList.add("correct");
+                } else {
+                    question.classList.add("incorrect");
+                }
+            });
+
+            if (unanswered > 0) {
+                quizResult.className = "quiz-result warning";
+                quizResult.textContent = "Contesta todas las preguntas. Te faltan " + unanswered + ".";
+                return;
+            }
+
+            quizResult.className = score >= 4 ? "quiz-result success" : "quiz-result warning";
+            quizResult.textContent = "Resultado: " + score + " de 5 respuestas correctas.";
+        });
+
+        quizForm.addEventListener("reset", function () {
+            document.querySelectorAll(".question").forEach(function (question) {
+                question.classList.remove("incorrect", "correct");
+            });
+            quizResult.className = "quiz-result";
+            quizResult.textContent = "";
+        });
+    </script>
+</body>
+</html>
